@@ -1,0 +1,242 @@
+﻿@using TeamShirts_Razor.Services
+@inject CarritoService CarritoService
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Team Shirts</title>
+
+    <link rel="icon" type="image/png" href="~/images/futbol imagen.png" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/TeamShirts_Razor.styles.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+
+            <div class="container">
+
+                <a class="navbar-brand d-flex align-items-center"
+                   asp-page="/Index">
+
+                    <img src="~/images/LOGOO.png"
+                         alt="Logo Team Shirts"
+                         width="60"
+                         class="me-2" />
+
+                    <span class="fw-bold">
+                        Team Shirts
+                    </span>
+
+                </a>
+
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarPrincipal"
+                        aria-controls="navbarPrincipal"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+
+                <div class="collapse navbar-collapse"
+                     id="navbarPrincipal">
+
+
+                    <ul class="navbar-nav ms-auto">
+
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-page="/Index">
+
+                                Inicio
+
+                            </a>
+
+                        </li>
+
+
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-page="/Camisetas/Index">
+
+                                Camisetas
+
+                            </a>
+
+                        </li>
+
+
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-page="/Categorias/Index">
+
+                                Categorías
+
+                            </a>
+
+                        </li>
+
+
+
+                        <li class="nav-item">
+
+                            <a class="nav-link d-flex align-items-center"
+                               asp-page="/Carrito/Index">
+
+
+                                Carrito
+
+
+                                @if (CarritoService.ObtenerCantidadProductos() > 0)
+                                {
+
+                                <span class="badge bg-warning text-dark ms-2">
+
+                                    @CarritoService.ObtenerCantidadProductos()
+
+                                </span>
+
+                                }
+
+
+                            </a>
+
+                        </li>
+
+
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-page="/Admin/Index">
+
+                                Admin
+
+                            </a>
+
+                        </li>
+
+
+                    </ul>
+
+
+                </div>
+
+
+            </div>
+
+
+        </nav>
+
+
+    </header>
+
+
+
+    <main class="container py-4">
+
+
+        @RenderBody()
+
+
+    </main>
+
+
+
+
+    <footer class="footer mt-auto py-3">
+
+
+        <div class="container text-center">
+
+
+            <p>
+
+                © 2026 Team Shirts. Todos los derechos reservados.
+
+            </p>
+
+
+
+            <div class="mt-3">
+
+
+                <button type="button"
+                        class="btn btn-dark btn-sm me-2"
+                        onclick="activarModoOscuro()">
+
+
+                    Modo oscuro
+
+
+                </button>
+
+
+
+
+                <button type="button"
+                        class="btn btn-light btn-sm"
+                        onclick="activarModoClaro()">
+
+
+                    Modo claro
+
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </footer>
+
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+
+</body>
+
+
+</html>

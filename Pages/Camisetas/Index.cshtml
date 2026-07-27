@@ -1,0 +1,177 @@
+@page
+@model TeamShirts_Razor.Pages.Camisetas.IndexModel
+
+@{
+    ViewData["Title"] = "Camisetas";
+}
+
+@section Styles {
+
+    <link rel="stylesheet" href="~/css/camisetas.css" asp-append-version="true" />
+
+}
+
+
+<section class="camisetas-section">
+
+    <div class="container">
+
+
+        <div class="text-center mb-5">
+
+            <h1 class="camisetas-title">
+                Nuestras Camisetas
+            </h1>
+
+
+            <p class="camisetas-description">
+                Encuentra camisetas de tus equipos favoritos.
+            </p>
+
+        </div>
+
+
+        @if (Model.ListaCamisetas.Count == 0)
+        {
+
+        <div class="alert alert-warning text-center p-4">
+
+            <h4>
+                No encontramos camisetas disponibles.
+            </h4>
+
+            <p class="mb-3">
+                Prueba revisando otra categoría o explora todo nuestro catálogo.
+            </p>
+
+            <a asp-page="/Camisetas/Index"
+               class="btn btn-success">
+
+                Ver todas las camisetas
+
+            </a>
+
+        </div>
+
+        }
+
+        else
+        {
+
+        <div class="row">
+
+
+            @foreach (var camiseta in Model.ListaCamisetas)
+                {
+
+                    string imagen = camiseta.Equipo switch
+                    {
+                        "Madrid" => "MV1.png",
+                        "Barcelona" => "BAR1.png",
+                        "Manchester" => "MU1.png",
+                        _ => "LOGOO.png"
+                    };
+
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+
+                <div class="card camiseta-card h-100">
+
+
+                    <div class="camiseta-image-container">
+
+
+                        <img src="~/images/@imagen"
+                             class="camiseta-img"
+                             alt="@camiseta.Equipo" />
+
+
+                    </div>
+
+
+                    <div class="card-body">
+
+
+                        <h3 class="camiseta-team">
+
+                            @camiseta.Equipo
+
+                        </h3>
+
+                        <div class="camiseta-info">
+
+
+                            <p>
+                                <strong>Liga:</strong>
+                                @camiseta.Liga
+                            </p>
+
+
+                            <p>
+                                <strong>Tipo:</strong>
+                                @camiseta.Tipo
+                            </p>
+
+
+                            <p>
+                                <strong>Talla:</strong>
+                                @camiseta.Talla
+                            </p>
+
+
+                            <p class="price">
+
+                                RD$ @camiseta.Precio
+
+                            </p>
+
+
+                        </div>
+
+                        <form method="post"
+                              asp-page-handler="Agregar">
+
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@camiseta.Id" />
+
+
+
+                            <button type="submit"
+                                    class="btn btn-success w-100">
+
+
+                                Agregar al carrito
+
+
+                            </button>
+
+
+                        </form>
+
+
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+                }
+
+
+        </div>
+
+
+        }
+
+
+    </div>
+
+</section>

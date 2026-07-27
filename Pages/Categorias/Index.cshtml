@@ -1,0 +1,191 @@
+@page
+@model TeamShirts_Razor.Pages.Categorias.IndexModel
+
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/categorias.css" asp-append-version="true" />
+}
+
+
+<section class="categorias-section">
+
+    <div class="container">
+
+
+        <div class="text-center mb-5">
+
+            <h1 class="categorias-title">
+
+                Categorías
+
+            </h1>
+
+
+            <p class="categorias-description">
+
+                Encuentra la camiseta que buscas según tu estilo.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="row justify-content-center">
+
+
+
+            <div class="col-md-5 mb-4">
+
+
+                <div class="categoria-card text-center">
+
+
+                    <h3>
+
+                        Camisetas con nombre
+
+                    </h3>
+
+
+                    <p>
+
+                        Camisetas personalizadas con nombre y número de jugador.
+
+                    </p>
+
+
+                    <a asp-page="/Camisetas/Index"
+                       asp-route-categoria="nombre"
+                       class="btn btn-success">
+
+                        Ver camisetas
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+            <div class="col-md-5 mb-4">
+
+
+                <div class="categoria-card text-center">
+
+
+                    <h3>
+
+                        Camisetas sin nombre
+
+                    </h3>
+
+
+                    <p>
+
+                        Camisetas clásicas sin personalización.
+
+                    </p>
+
+
+                    <a asp-page="/Camisetas/Index"
+                       asp-route-categoria="sin-nombre"
+                       class="btn btn-success">
+
+                        Ver camisetas
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <div class="tallas-section mt-5">
+
+
+            <h2 class="text-center mb-4">
+
+                Guía de tallas
+
+            </h2>
+
+
+
+            <div class="row">
+
+
+                <div class="col-md-6 mb-4">
+
+
+                    <div class="tabla-container">
+
+
+                        <h4 class="text-center">
+
+                            Adultos
+
+                        </h4>
+
+
+                        <img src="~/images/TALLAS ADULTOS.png"
+                             class="tabla-tallas"
+                             alt="Tabla de tallas adultos" />
+
+
+                    </div>
+
+
+                </div>
+
+
+
+
+                <div class="col-md-6 mb-4">
+
+
+                    <div class="tabla-container">
+
+
+                        <h4 class="text-center">
+
+                            Niños
+
+                        </h4>
+
+
+                        <img src="~/images/TALLAS NINOS.png"
+                             class="tabla-tallas"
+                             alt="Tabla de tallas niños" />
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+
+
+</section>

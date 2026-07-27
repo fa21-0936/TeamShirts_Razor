@@ -1,0 +1,369 @@
+.carrito-section {
+    padding: 60px 0;
+}
+
+.carrito-title {
+    color: #0D3B66;
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+.carrito-description {
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.carrito-vacio {
+    max-width: 700px;
+    margin: auto;
+}
+
+    .carrito-vacio h3 {
+        color: #0D3B66;
+        font-weight: 700;
+    }
+
+    .carrito-vacio p {
+        font-size: 1.05rem;
+        color: #555;
+    }
+
+    .ventajas-carrito {
+        display: inline-block;
+        text-align: left;
+        margin: 30px auto 0;
+    }
+
+    .btn-ver-camisetas {
+        display: block;
+        width: fit-content;
+        margin: 40px auto 0;
+        padding: 12px 32px;
+    }
+
+    .ventajas-carrito p {
+        margin-bottom: 10px;
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: #1b5e20;
+    }
+
+.productos-carrito {
+    color: #0D3B66;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+    .productos-carrito strong {
+        color: #1b5e20;
+        font-size: 1.2rem;
+    }
+
+.carrito-table {
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+    .carrito-table thead {
+        background: #0D3B66;
+        color: white;
+    }
+
+    .carrito-table th {
+        padding: 18px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .carrito-table td {
+        padding: 18px;
+        vertical-align: middle;
+        border: none;
+    }
+
+    .carrito-table tbody tr {
+        transition: .25s;
+    }
+
+        .carrito-table tbody tr:hover {
+            background: #f7fafc;
+        }
+
+.carrito-img {
+    width: 90px;
+    height: auto;
+    transition: .3s;
+}
+
+    .carrito-img:hover {
+        transform: scale(1.08);
+    }
+
+.cantidad-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+    .cantidad-control form {
+        margin: 0;
+    }
+
+    .cantidad-control .btn {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border-radius: 50%;
+    }
+
+.cantidad-numero {
+    min-width: 32px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0D3B66;
+}
+
+.resumen-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+    position: sticky;
+    top: 20px;
+}
+
+    .resumen-card h3 {
+        color: #0D3B66;
+        font-weight: 700;
+    }
+
+.resumen-linea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    font-size: 1rem;
+}
+
+    .resumen-linea strong {
+        font-weight: 700;
+    }
+
+.total-card {
+    margin-top: 25px;
+    background: linear-gradient(135deg,#0D3B66,#14518d);
+    color: white;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(13,59,102,.25);
+}
+
+    .total-card small {
+        display: block;
+        opacity: .9;
+        font-size: .95rem;
+        margin-bottom: 8px;
+    }
+
+    .total-card h2 {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+.btn-success {
+    background: #1b5e20;
+    border-color: #1b5e20;
+    border-radius: 10px;
+    transition: .25s;
+}
+
+    .btn-success:hover {
+        background: #2e7d32;
+        border-color: #2e7d32;
+        transform: translateY(-2px);
+    }
+
+.btn-danger {
+    background: #b71c1c;
+    border-color: #b71c1c;
+    border-radius: 10px;
+    transition: .25s;
+}
+
+    .btn-danger:hover {
+        background: #d32f2f;
+        border-color: #d32f2f;
+        transform: translateY(-2px);
+    }
+
+.btn-outline-success,
+.btn-outline-danger {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.alert-info {
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg,#eef7ff,#ffffff);
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+.modal-header {
+    background: #0D3B66;
+    color: white;
+}
+
+    .modal-header .btn-close {
+        filter: invert(1);
+    }
+
+.modal-title {
+    font-weight: 700;
+}
+
+.modal-body {
+    font-size: 1.05rem;
+    color: #555;
+    padding: 25px;
+}
+
+.modal-footer {
+    border-top: none;
+    padding: 20px;
+}
+
+@media (max-width: 992px) {
+
+    .carrito-img {
+        width: 70px;
+    }
+
+    .resumen-card {
+        margin-top: 35px;
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .carrito-title {
+        font-size: 2.2rem;
+    }
+
+    .carrito-table {
+        font-size: .90rem;
+    }
+
+    .carrito-img {
+        width: 60px;
+    }
+
+    .cantidad-control {
+        gap: 8px;
+    }
+
+        .cantidad-control .btn {
+            width: 32px;
+            height: 32px;
+        }
+
+    .productos-carrito {
+        text-align: center;
+    }
+
+    .resumen-card {
+        padding: 22px;
+    }
+
+    .total-card h2 {
+        font-size: 1.7rem;
+    }
+
+    .ventajas-carrito {
+        text-align: center;
+    }
+}
+
+
+    .modo-oscuro .carrito-table {
+        background: #1e1e1e;
+    }
+
+
+    .modo-oscuro .carrito-table td {
+        color: white;
+    }
+
+
+    .modo-oscuro .carrito-table tbody tr:hover {
+        background: #2a2a2a;
+    }
+
+
+    .modo-oscuro .carrito-table .fw-bold {
+        color: white;
+    }
+
+
+    .modo-oscuro .cantidad-numero {
+        color: white;
+    }
+
+
+    .modo-oscuro .carrito-title {
+        color: white;
+    }
+
+
+    .modo-oscuro .carrito-description {
+        color: #cccccc;
+    }
+
+
+    .modo-oscuro .productos-carrito {
+        color: white;
+    }
+
+
+    .modo-oscuro .modal-body {
+        color: white;
+        background: #1e1e1e;
+    }
+
+
+    .modo-oscuro .modal-content {
+        background: #1e1e1e;
+        color: white;
+    }
+
+    .modo-oscuro .carrito-vacio {
+        background: #1e1e1e;
+        color: white;
+    }
+
+    .modo-oscuro .carrito-vacio h3 {
+        color: white;
+    }
+
+    .modo-oscuro .carrito-vacio p {
+        color: #dddddd;
+    }
+
+    .modo-oscuro .ventajas-carrito p {
+        color: #66ff99;
+    }
+
+    .modo-oscuro .alert-info {
+        background: #1e1e1e;
+        color: white;
+    }

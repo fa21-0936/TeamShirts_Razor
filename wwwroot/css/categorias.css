@@ -1,0 +1,138 @@
+.categorias-section {
+    padding: 60px 0;
+}
+
+
+.categorias-title {
+    color: #0D3B66;
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+
+.categorias-description {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+
+
+.categoria-card {
+    background: white;
+    border-radius: 18px;
+    padding: 35px 25px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+    transition: .3s;
+    height: 100%;
+}
+
+
+    .categoria-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 35px rgba(0,0,0,.18);
+    }
+
+
+    .categoria-card h3 {
+        color: #0D3B66;
+        font-size: 1.7rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+
+    .categoria-card p {
+        color: #555;
+        font-size: 1.05rem;
+        margin-bottom: 30px;
+    }
+
+
+
+.btn-success {
+    background: #1b5e20;
+    border-color: #1b5e20;
+    border-radius: 10px;
+    padding: 12px 30px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+
+    .btn-success:hover {
+        background: #2e7d32;
+        border-color: #2e7d32;
+        transform: translateY(-2px);
+    }
+
+
+
+/* Botones de categorías con JavaScript */
+
+.categoria-btn {
+    outline: none;
+    text-decoration: none;
+}
+
+
+    .categoria-btn:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+
+    .categoria-btn:active {
+        outline: none;
+        box-shadow: none;
+    }
+
+
+
+.tallas-section {
+    margin-top: 70px;
+}
+
+
+    .tallas-section h2 {
+        color: #0D3B66;
+        font-weight: 700;
+    }
+
+
+
+.tabla-container {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+
+    .tabla-container h4 {
+        color: #0D3B66;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+
+
+.tabla-tallas {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+
+
+@media(max-width:768px) {
+
+
+    .categorias-title {
+        font-size: 2.2rem;
+    }
+
+
+    .categoria-card {
+        padding: 25px 20px;
+    }
+}

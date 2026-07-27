@@ -1,0 +1,122 @@
+.camisetas-section {
+    padding: 40px 0;
+}
+
+
+.camisetas-title {
+    color: #1b5e20;
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+
+.camisetas-description {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+
+
+.camiseta-card {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+
+
+    .camiseta-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0,0,0,.18);
+    }
+
+
+
+.camiseta-image-container {
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f8f8f8;
+}
+
+
+
+.camiseta-img {
+    max-height: 270px;
+    max-width: 90%;
+    object-fit: contain;
+}
+
+
+
+.camiseta-team {
+    text-align: center;
+    color: #0D3B66;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+
+
+.camiseta-info {
+    color: #555;
+    margin-top: 20px;
+}
+
+
+
+    .camiseta-info p {
+        margin-bottom: 8px;
+    }
+
+
+
+.price {
+    text-align: center;
+    color: #1b5e20;
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+
+
+.btn-success {
+    background-color: #1b5e20;
+    border-color: #1b5e20;
+}
+
+
+
+    .btn-success:hover {
+        background-color: #2e7d32;
+        border-color: #2e7d32;
+    }
+
+    .modo-oscuro .camiseta-card {
+        background: #1e1e1e;
+        color: white;
+    }
+
+    .modo-oscuro .camiseta-image-container {
+        background: #1e1e1e;
+    }
+
+    .modo-oscuro .camiseta-team {
+        color: white;
+    }
+
+    .modo-oscuro .camiseta-info {
+        color: #dddddd;
+    }
+
+        .modo-oscuro .camiseta-info p {
+            color: #dddddd;
+        }
+
+    .modo-oscuro .price {
+        color: #66ff99;
+    }

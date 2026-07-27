@@ -1,0 +1,239 @@
+.admin-section {
+    padding: 60px 0;
+}
+
+.admin-title {
+    color: #0D3B66;
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+
+.admin-description {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+
+
+.admin-form-card {
+    background: white;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+
+    .admin-form-card h3 {
+        color: #0D3B66;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+
+    .admin-form-card label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+
+    .admin-form-card input {
+        border-radius: 10px;
+        padding: 10px 14px;
+        border: 1px solid #ddd;
+    }
+
+
+
+.admin-table {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+
+    .admin-table thead {
+        background: #0D3B66;
+        color: white;
+    }
+
+
+    .admin-table th {
+        padding: 18px;
+        font-weight: 600;
+        border: none;
+    }
+
+
+    .admin-table td {
+        padding: 18px;
+        vertical-align: middle;
+        border: none;
+    }
+
+
+    .admin-table tbody tr {
+        transition: .25s;
+    }
+
+
+        .admin-table tbody tr:hover {
+            background: #f7fafc;
+        }
+
+
+
+.btn-success {
+    background: #1b5e20;
+    border-color: #1b5e20;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+
+    .btn-success:hover {
+        background: #2e7d32;
+        border-color: #2e7d32;
+        transform: translateY(-2px);
+    }
+
+
+
+.btn-danger {
+    background: #b71c1c;
+    border-color: #b71c1c;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+
+    .btn-danger:hover {
+        background: #d32f2f;
+        border-color: #d32f2f;
+        transform: translateY(-2px);
+    }
+
+
+    .btn-warning {
+        background: #f9a825;
+        border-color: #f9a825;
+        color: white;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: .25s;
+    }
+
+
+        .btn-warning:hover {
+            background: #ffb300;
+            border-color: #ffb300;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+
+.btn-sm {
+    padding: 7px 15px;
+    margin-right: 6px;
+}
+
+
+
+@media(max-width:768px) {
+
+    .admin-title {
+        font-size: 2.2rem;
+    }
+
+
+    .admin-table {
+        font-size: .9rem;
+    }
+
+
+    .admin-form-card {
+        padding: 20px;
+    }
+}
+
+
+.modo-oscuro .admin-title {
+    color: white;
+}
+
+
+.modo-oscuro .admin-description {
+    color: #cccccc;
+}
+
+
+
+.modo-oscuro .admin-form-card {
+    background: #1e1e1e;
+    color: white;
+}
+
+
+    .modo-oscuro .admin-form-card h3 {
+        color: white;
+    }
+
+
+    .modo-oscuro .admin-form-card label {
+        color: #dddddd;
+    }
+
+
+    .modo-oscuro .admin-form-card input {
+        background: #2b2b2b;
+        color: white;
+        border-color: #555;
+    }
+
+
+
+.modo-oscuro .admin-table {
+    background: #1e1e1e;
+    color: white;
+}
+
+
+    .modo-oscuro .admin-table td {
+        color: white;
+    }
+
+
+    .modo-oscuro .admin-table tbody tr:hover {
+        background: #2a2a2a;
+    }
+
+
+
+.modo-oscuro .modal-content {
+    background: #1e1e1e;
+    color: white;
+}
+
+
+.modo-oscuro .modal-body {
+    color: white;
+}
+
+
+.modo-oscuro .modal-title {
+    color: white;
+}
+
+
+.modo-oscuro .modal-footer {
+    border-color: #444;
+}
+
+
+.modo-oscuro .btn-close {
+    filter: invert(1);
+}

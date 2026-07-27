@@ -1,0 +1,588 @@
+@page
+@model TeamShirts_Razor.Pages.Carrito.IndexModel
+
+@{
+    ViewData["Title"] = "Carrito";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/carrito.css" asp-append-version="true" />
+}
+
+
+<section class="carrito-section">
+
+    <div class="container">
+
+
+        <div class="text-center mb-5">
+
+            <h1 class="carrito-title">
+                Mi Carrito
+            </h1>
+
+
+            <p class="carrito-description">
+                Revisa las camisetas que has agregado antes de continuar.
+            </p>
+
+        </div>
+
+
+
+        @if (!Model.Items.Any())
+        {
+
+        <div class="alert alert-info text-center p-5 carrito-vacio">
+
+
+            <h3 class="mb-4">
+
+                Tu carrito está vacío
+
+            </h3>
+
+
+            <p class="mb-4">
+
+                Explora nuestro catálogo y encuentra la camiseta perfecta para ti.
+
+            </p>
+
+
+
+            <div class="ventajas-carrito mb-4">
+
+                <p>Camisetas oficiales</p>
+
+                <p>Diferentes tallas disponibles</p>
+
+                <p>Precios competitivos</p>
+
+            </div>
+
+
+
+            <a asp-page="/Camisetas/Index"
+               class="btn btn-success btn-ver-camisetas">
+
+                Ver camisetas
+
+            </a>
+
+
+        </div>
+
+
+        }
+        else
+        {
+
+
+        <div class="mb-4">
+
+
+            <h5 class="productos-carrito"
+                id="mensajeCarrito">
+
+
+                Tienes
+                <strong>
+                    @Model.Items.Sum(x => x.Cantidad)
+                </strong>
+                producto(s) en tu carrito.
+
+
+            </h5>
+
+
+        </div>
+
+
+
+
+        <div class="row">
+
+
+
+            <div class="col-lg-8">
+
+
+                <div class="table-responsive">
+
+
+                    <table class="table align-middle carrito-table">
+
+
+                        <thead>
+
+
+                            <tr>
+
+
+                                <th>
+                                    Imagen
+                                </th>
+
+
+                                <th>
+                                    Equipo
+                                </th>
+
+
+                                <th>
+                                    Liga
+                                </th>
+
+
+                                <th>
+                                    Talla
+                                </th>
+
+
+                                <th>
+                                    Precio
+                                </th>
+
+
+                                <th class="text-center">
+                                    Cantidad
+                                </th>
+
+
+                                <th>
+                                    Subtotal
+                                </th>
+
+
+                            </tr>
+
+
+                        </thead>
+
+
+
+                        <tbody>
+
+
+
+                            @foreach (var item in Model.Items)
+                            {
+
+                                string imagen = item.Camiseta.Equipo switch
+                                {
+                                    "Madrid" => "MV1.png",
+                                    "Barcelona" => "BAR1.png",
+                                    "Manchester" => "MU1.png",
+                                    _ => "LOGOO.png"
+                                };
+
+
+
+                            <tr>
+
+
+
+                                <td>
+
+
+                                    <img src="~/images/@imagen"
+                                         class="carrito-img"
+                                         alt="@item.Camiseta.Equipo" />
+
+
+                                </td>
+
+
+
+                                <td class="fw-bold">
+
+                                    @item.Camiseta.Equipo
+
+                                </td>
+
+
+
+                                <td>
+
+                                    @item.Camiseta.Liga
+
+                                </td>
+
+
+
+                                <td>
+
+                                    @item.Camiseta.Talla
+
+                                </td>
+
+
+
+                                <td>
+
+                                    RD$ @item.Camiseta.Precio
+
+                                </td>
+
+
+
+                                <td class="text-center">
+
+
+                                    <div class="cantidad-control">
+
+
+                                        <form method="post"
+                                              asp-page-handler="Disminuir">
+
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@item.Camiseta.Id" />
+
+
+                                            <button type="submit"
+                                                    class="btn btn-outline-danger btn-sm">
+
+                                                -
+
+                                            </button>
+
+
+                                        </form>
+
+
+
+                                        <span class="cantidad-numero">
+
+                                            @item.Cantidad
+
+                                        </span>
+
+
+
+
+                                        <form method="post"
+                                              asp-page-handler="Aumentar">
+
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@item.Camiseta.Id" />
+
+
+                                            <button type="submit"
+                                                    class="btn btn-outline-success btn-sm">
+
+                                                +
+
+                                            </button>
+
+
+                                        </form>
+
+
+
+                                    </div>
+
+
+                                </td>
+
+
+
+                                <td class="text-success fw-bold">
+
+                                    RD$ @item.Subtotal
+
+                                </td>
+
+
+
+                            </tr>
+
+
+                            }
+
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+
+
+
+            <div class="col-lg-4">
+
+
+                <div class="resumen-card">
+
+
+
+                    <h3 class="mb-4">
+
+                        Resumen del pedido
+
+                    </h3>
+
+
+
+                    <div class="resumen-linea">
+
+
+                        <span>
+                            Productos
+                        </span>
+
+
+                        <strong>
+
+                            @Model.Items.Sum(x => x.Cantidad)
+
+                        </strong>
+
+
+                    </div>
+
+
+
+
+                    <div class="resumen-linea">
+
+
+                        <span>
+                            Envío
+                        </span>
+
+
+                        <strong class="text-success">
+
+                            Gratis
+
+                        </strong>
+
+
+                    </div>
+
+
+
+
+                    <div class="resumen-linea">
+
+
+                        <span>
+                            ITBIS
+                        </span>
+
+
+                        <strong>
+
+                            Incluido
+
+                        </strong>
+
+
+                    </div>
+
+
+
+
+                    <hr />
+
+
+
+
+                    <div class="total-card">
+
+
+                        <small>
+                            Total del pedido
+                        </small>
+
+
+
+                        <h2>
+
+                            RD$ @Model.Total
+
+                        </h2>
+
+
+                    </div>
+
+
+
+
+                    <a asp-page="/Camisetas/Index"
+                       class="btn btn-outline-success w-100 mt-3">
+
+                        Seguir comprando
+
+                    </a>
+
+
+
+
+
+                    <button type="button"
+                            class="btn btn-outline-danger w-100 mt-3"
+                            onclick="mostrarAvisoCarrito()"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalVaciarCarrito">
+
+
+                        Vaciar carrito
+
+
+                    </button>
+
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        }
+
+
+    </div>
+
+
+</section>
+
+
+
+
+
+<div class="modal fade"
+     id="modalVaciarCarrito"
+     tabindex="-1"
+     aria-hidden="true">
+
+
+    <div class="modal-dialog modal-dialog-centered">
+
+
+        <div class="modal-content">
+
+
+            <div class="modal-header">
+
+
+                <h5 class="modal-title">
+
+                    Vaciar carrito
+
+                </h5>
+
+
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+
+            </div>
+
+
+
+
+            <div class="modal-body">
+
+
+                ¿Seguro que deseas eliminar todos los productos del carrito?
+
+
+            </div>
+
+
+
+
+
+            <div class="modal-footer">
+
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+
+                    No
+
+
+                </button>
+
+
+
+
+
+                <form method="post"
+                      asp-page-handler="Vaciar">
+
+
+
+                    <button type="submit"
+                            class="btn btn-danger">
+
+
+                        Sí, vaciar carrito
+
+
+                    </button>
+
+
+
+                </form>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+</div>
+
+
+
+
+@section Scripts
+{
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+
+    <script>
+
+
+        actualizarMensajeCarrito(
+            @Model.Items.Sum(x => x.Cantidad)
+        );
+
+
+    </script>
+
+}

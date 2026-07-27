@@ -1,0 +1,132 @@
+@page
+@model TeamShirts_Razor.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+@section Styles{
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+}
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>
+            @Model.Titulo
+        </h1>
+
+        <p>
+            @Model.Descripcion
+        </p>
+
+        <a asp-page="/Camisetas/Index"
+           class="hero-button">
+
+            Ver camisetas
+
+        </a>
+
+    </div>
+
+
+    <div class="hero-images">
+
+        <img src="~/images/BAR1.png"
+             class="shirt left"
+             alt="Barcelona" />
+
+        <img src="~/images/MV1.png"
+             class="shirt center"
+             alt="Real Madrid" />
+
+        <img src="~/images/MU1.png"
+             class="shirt right"
+             alt="Manchester United" />
+
+    </div>
+
+</section>
+
+
+
+<section class="featured-products">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="featured-title">
+
+                Productos Destacados
+
+            </h2>
+
+            <p class="featured-description">
+
+                Descubre algunas de las camisetas disponibles en nuestra tienda.
+
+            </p>
+
+        </div>
+
+
+        <div class="row">
+
+            @foreach (var camiseta in Model.ListaCamisetas.Take(3))
+            {
+
+                string imagen = camiseta.Equipo switch
+                {
+                    "Madrid" => "MV1.png",
+                    "Barcelona" => "BAR1.png",
+                    "Manchester" => "MU1.png",
+                    _ => "LOGOO.png"
+                };
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="card featured-card h-100">
+
+                    <img src="~/images/@imagen"
+                         class="featured-image"
+                         alt="@camiseta.Equipo" />
+
+                    <div class="card-body">
+
+                        <h4 class="featured-team">
+
+                            @camiseta.Equipo
+
+                        </h4>
+
+                        <p class="featured-league">
+
+                            @camiseta.Liga
+
+                        </p>
+
+                        <p class="featured-price">
+
+                            RD$ @camiseta.Precio
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            }
+
+        </div>
+
+    </div>
+
+</section>

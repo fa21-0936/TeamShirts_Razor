@@ -1,0 +1,551 @@
+@page
+@model TeamShirts_Razor.Pages.Admin.IndexModel
+
+@{
+    ViewData["Title"] = "Administración";
+}
+
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+}
+
+
+<section class="admin-section">
+
+    <div class="container">
+
+
+        <div class="text-center mb-5">
+
+            <h1 class="admin-title">
+                Administración de Camisetas
+            </h1>
+
+
+            <p class="admin-description">
+                Gestiona las camisetas disponibles en la tienda.
+            </p>
+
+        </div>
+
+
+
+        <div class="mb-4">
+
+            <form method="post"
+                  asp-page-handler="MostrarAgregar">
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    + Nueva camiseta
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+
+        @if (Model.MostrarFormulario)
+        {
+
+        <div class="admin-form-card mb-5">
+
+
+            @if (Model.ModoEditar)
+            {
+
+            <h3>
+                Editar camiseta
+            </h3>
+
+
+            <form method="post"
+                  asp-page-handler="Actualizar">
+
+
+                <input type="hidden"
+                       asp-for="EditarCamiseta.Id" />
+
+
+                <div class="row">
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>
+                            Equipo
+                        </label>
+
+                        <input asp-for="EditarCamiseta.Equipo"
+                               class="form-control" />
+
+                    </div>
+
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>
+                            Liga
+                        </label>
+
+                        <input asp-for="EditarCamiseta.Liga"
+                               class="form-control" />
+
+                    </div>
+
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label>
+                            Talla
+                        </label>
+
+                        <input asp-for="EditarCamiseta.Talla"
+                               class="form-control" />
+
+                    </div>
+
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label>
+                            Precio
+                        </label>
+
+                        <input asp-for="EditarCamiseta.Precio"
+                               class="form-control" />
+
+                    </div>
+
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label>
+                            Color
+                        </label>
+
+                        <input asp-for="EditarCamiseta.Color"
+                               class="form-control" />
+
+                    </div>
+
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>
+                            Tipo
+                        </label>
+
+                        <input asp-for="EditarCamiseta.Tipo"
+                               class="form-control" />
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    Actualizar camiseta
+
+                </button>
+
+
+            </form>
+
+
+            }
+            else
+            {
+
+            <h3>
+                Agregar camiseta
+            </h3>
+
+
+            <form method="post"
+                  asp-page-handler="Agregar">
+
+
+                <div class="row">
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>
+                            Equipo
+                        </label>
+
+                        <input asp-for="NuevaCamiseta.Equipo"
+                               class="form-control" />
+
+                    </div>
+
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>
+                            Liga
+                        </label>
+
+                        <input asp-for="NuevaCamiseta.Liga"
+                               class="form-control" />
+
+                    </div>
+
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label>
+                            Talla
+                        </label>
+
+                        <input asp-for="NuevaCamiseta.Talla"
+                               class="form-control" />
+
+                    </div>
+
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label>
+                            Precio
+                        </label>
+
+                        <input asp-for="NuevaCamiseta.Precio"
+                               class="form-control" />
+
+                    </div>
+
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label>
+                            Color
+                        </label>
+
+                        <input asp-for="NuevaCamiseta.Color"
+                               class="form-control" />
+
+                    </div>
+
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>
+                            Tipo
+                        </label>
+
+                        <input asp-for="NuevaCamiseta.Tipo"
+                               class="form-control" />
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    Guardar camiseta
+
+                </button>
+
+
+            </form>
+
+            }
+
+
+        </div>
+
+        }
+
+
+
+
+
+        <div class="table-responsive">
+
+
+            <table class="table admin-table">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Equipo
+                        </th>
+
+                        <th>
+                            Liga
+                        </th>
+
+                        <th>
+                            Talla
+                        </th>
+
+                        <th>
+                            Precio
+                        </th>
+
+                        <th>
+                            Color
+                        </th>
+
+                        <th>
+                            Tipo
+                        </th>
+
+                        <th>
+                            Acción
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+
+                <tbody>
+
+
+                    @foreach (var camiseta in Model.Camisetas)
+                    {
+
+                    <tr>
+
+
+                        <td class="fw-bold">
+                            @camiseta.Equipo
+                        </td>
+
+
+                        <td>
+                            @camiseta.Liga
+                        </td>
+
+
+                        <td>
+                            @camiseta.Talla
+                        </td>
+
+
+                        <td>
+                            RD$ @camiseta.Precio
+                        </td>
+
+
+                        <td>
+                            @camiseta.Color
+                        </td>
+
+
+                        <td>
+                            @camiseta.Tipo
+                        </td>
+
+
+
+                        <td>
+
+
+                            <form method="post"
+                                  asp-page-handler="Editar"
+                                  class="d-inline">
+
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@camiseta.Id" />
+
+
+                                <button type="submit"
+                                        class="btn btn-warning btn-sm">
+
+                                    Editar
+
+                                </button>
+
+
+                            </form>
+
+
+
+                            <button type="button"
+                                    class="btn btn-danger btn-sm"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalEliminar"
+                                    data-id="@camiseta.Id"
+                                    data-equipo="@camiseta.Equipo">
+
+                                Eliminar
+
+                            </button>
+
+
+                        </td>
+
+
+                    </tr>
+
+                    }
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+
+<!-- MODAL ELIMINAR -->
+
+<div class="modal fade"
+     id="modalEliminar"
+     tabindex="-1"
+     aria-hidden="true">
+
+
+    <div class="modal-dialog modal-dialog-centered">
+
+
+        <div class="modal-content">
+
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    Eliminar camiseta
+
+                </h5>
+
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+
+            <div class="modal-body">
+
+                ¿Seguro que deseas eliminar la camiseta de
+
+                <strong id="nombreCamiseta"></strong>?
+
+            </div>
+
+
+
+            <div class="modal-footer">
+
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    No
+
+                </button>
+
+
+
+                <form method="post"
+                      asp-page-handler="Eliminar">
+
+
+                    <input type="hidden"
+                           id="idEliminar"
+                           name="id" />
+
+
+                    <button type="submit"
+                            class="btn btn-danger">
+
+                        Sí, eliminar
+
+                    </button>
+
+
+                </form>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+@section Scripts {
+
+    <script>const modalEliminar =
+        document.getElementById('modalEliminar');
+
+
+    modalEliminar.addEventListener('show.bs.modal', function (event) {
+
+
+        const boton = event.relatedTarget;
+
+
+        const id =
+            boton.getAttribute('data-id');
+
+
+        const equipo =
+            boton.getAttribute('data-equipo');
+
+
+        document.getElementById('idEliminar').value = id;
+
+
+        document.getElementById('nombreCamiseta').textContent = equipo;
+
+
+    });</script>
+
+}
